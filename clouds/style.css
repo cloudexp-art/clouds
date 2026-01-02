@@ -1,0 +1,1755 @@
+:root {
+    --card-bg: #ffffff;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --border-radius: 24px;
+    --text-color-dark: #212529;
+    --text-color-muted: #6c757d;
+    --green: #28a745;
+    --red: #dc3545;
+    --yellow: #ffc107;
+    --gcash-blue: #3bceff;
+    --btn-disabled-bg: #f8f9fa;
+    --btn-disabled-text: #adb5bd;
+    --graveyard-blue: #0d6efd;
+    --toggle-bg-off: #ced4da;
+    --toggle-bg-on: var(--green);
+    --toggle-knob: white;
+    --reserve-blue: #0dcaf0;
+}
+
+body {
+    margin: auto;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: auto;
+    background: linear-gradient(315deg, rgba(101, 0, 94, 1) 3%, rgba(60, 132, 206, 1) 38%, rgba(48, 238, 226, 1) 68%, rgba(255, 25, 25, 1) 98%);
+    animation: gradient 80s ease infinite;
+    background-size: 400% 400%;
+    background-attachment: fixed;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.wave {
+    background: rgb(255 255 255 / 25%);
+    border-radius: 1000% 1000% 0 0;
+    position: fixed;
+    width: 200%;
+    height: 12em;
+    animation: wave 30s -3s linear infinite;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.8;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.wave:nth-of-type(2) {
+    bottom: -1.25em;
+    animation: wave 18s linear reverse infinite;
+    opacity: 0.8;
+}
+
+.wave:nth-of-type(3) {
+    bottom: -2.5em;
+    animation: wave 20s -1s reverse infinite;
+    opacity: 0.9;
+}
+
+@keyframes wave {
+    2% {
+        transform: translateX(1);
+    }
+    25% {
+        transform: translateX(-25%);
+    }
+    50% {
+        transform: translateX(-50%);
+    }
+    75% {
+        transform: translateX(-25%);
+    }
+    100% {
+        transform: translateX(1);
+    }
+}
+
+.main-nav {
+    position: relative; /* This is required for z-index to work */
+    z-index: 10;        /* This number just needs to be higher than the content */
+        display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* --- Glass Design (Glassmorphism) --- */
+    /* Removed: background-color: var(--card-bg); */
+    background-color: rgba(255, 255, 255, 0.15);
+    /* 1. Semi-transparent background */
+    backdrop-filter: blur(10px);
+    /* 2. The blur effect */
+    -webkit-backdrop-filter: blur(10px);
+    /* (for Safari) */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* 3. Subtle border to catch the light */
+    /* --- End Glass Design --- */
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    /* You can keep this or make it more subtle */
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* --- Suggested Tweak for Links --- */
+.main-nav a {
+    background-color: transparent;
+    /* box-shadow: var(--shadow); */
+    /* <-- Recommend removing shadow from individual links */
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    /* Added a transition for the hover */
+}
+
+/* (Your other rules remain the same) */
+.main-nav a:hover {
+    background-color: #f1f3f5;
+}
+
+#reserve-btn {
+    color: var(--reserve-blue);
+    border: 1px solid var(--reserve-blue);
+}
+
+#reserve-btn:hover,
+.reserve-dropdown.active #reserve-btn {
+    background-color: var(--reserve-blue);
+    color: white;
+}
+
+/* --- NEW: Mix Payment Styles --- */
+.mix-payment-inputs {
+    display: none;
+    /* Hidden by default */
+    gap: 8px;
+    padding: 0.5rem 0.25rem 0.25rem;
+    margin-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* Fix for 'Start' time input text color */
+.staging-area-wrapper .res-time-input {
+    color: #000000 !important;   /* Force the selected time to be black */
+    background-color: #f1f1f1; /* Make the background light grey */
+    border: 1px solid #adadad;   /* Add a visible border */
+}
+
+/* Fix for the placeholder text (the '--:--' part) in Chrome/Safari */
+.staging-area-wrapper .res-time-input::-webkit-datetime-edit-text,
+.staging-area-wrapper .res-time-input::-webkit-datetime-edit-hour-field,
+.staging-area-wrapper .res-time-input::-webkit-datetime-edit-minute-field,
+.staging-area-wrapper .res-time-input::-webkit-datetime-edit-ampm-field {
+    color: #000000; /* Make the 'hh', 'mm', 'AM/PM' parts black */
+}
+
+.timer-card .mix-payment-inputs input[type="number"] {
+    width: 90%;
+    /* Each takes half */
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 200;
+    -moz-appearance: textfield;
+}
+
+.timer-card .mix-payment-inputs input[type="number"]::-webkit-outer-spin-button,
+.timer-card .mix-payment-inputs input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Floating card compatibility */
+.is-floating .mix-payment-inputs {
+    padding: 0.5rem 0 0.25rem;
+}
+
+.timer-card.payment-Gcash .mix-payment-inputs {
+    border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+.timer-card.payment-Gcash .mix-payment-inputs input[type="number"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Bill display colors */
+.front-summary-display .bill-line .bill-mix-cash {
+    color: var(--green);
+    /* Cash */
+}
+
+.front-summary-display .bill-line .bill-mix-gcash {
+    color: var(--gcash-blue);
+    /* GCash */
+}
+
+/* --- END NEW STYLES --- */
+.nav-group-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background-color: var(--red);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+    transform: scale(0);
+    transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    z-index: 10;
+}
+
+.nav-badge.visible {
+    transform: scale(1);
+}
+
+.rate-badge {
+    display: inline-block;
+    position: relative;
+    top: 0px;
+    margin-left: 12px;
+    background-color: #495057;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1;
+    transition: background-color 0.3s;
+}
+
+.rate-badge.rate-afternoon {
+    background-color: var(--green);
+}
+
+.rate-badge.rate-graveyard {
+    background-color: var(--graveyard-blue);
+}
+
+.rate-badge.rate-graveyard2 {
+    background-color: #fd7e14;
+}
+
+/* --- NEW: Styles for the centered table status group --- */
+.nav-table-status-group {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-table-status-group a {
+    color: var(--text-color-muted);
+    padding: 8px 12px;
+    text-decoration: none;
+    display: block;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    font-weight: 500;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.nav-table-status-group a:hover {
+    background-color: #f1f3f5;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-table-status-group a span {
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-left: 5px;
+    min-width: 60px;
+    display: inline-block;
+    text-align: right;
+}
+
+/* --- END NEW STYLES --- */
+/* --- REMOVED: Old .nav-dropdown styles --- */
+.main-content-wrapper {
+    position: relative; /* This is also necessary */
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+}
+/* 1. Put the entire nav bar on a high layer */
+.main-nav {
+    position: relative; /* This is necessary for z-index */
+    z-index: 10;
+}
+
+/* 2. Put the main content wrapper on a lower layer
+   AND force it to "contain" all its 3D card children.
+*/
+.main-content-wrapper {
+    position: relative;
+    z-index: 1; /* Puts it behind the nav */
+
+    /* This is the magic property: It creates a new stacking
+       context, forcing all its children (the 3D cards)
+       to be rendered *within* this layer, preventing them
+       from "escaping" and rendering on top of the nav.
+    */
+    isolation: isolate;
+}
+
+.reserve-dropdown {
+    position: relative;
+    display: inline-block;
+}
+/* 1. Set all default text in the staging dropdown to black */
+.staging-area-wrapper {
+    color: #000; 
+}
+
+/* 2. Specifically target the main title */
+.staging-area-wrapper .column-title {
+    color: #000;
+}
+
+/* 3. Specifically target the labels and text inside the staged cards */
+.staging-area-wrapper .timer-card label,
+.staging-area-wrapper .timer-card .timer-id-badge,
+.staging-area-wrapper .timer-card .reservation-bill-display {
+    color: #000;
+}
+
+/* 4. You might want to keep the bill amount a different color */
+.staging-area-wrapper .timer-card .reservation-bill-display span {
+    color: #1a1a1a; /* Or keep it green if you prefer */
+}
+/* ================================================= */
+/* === FIX FOR STAGING DROPDOWN (LIGHT THEME) === */
+/* ================================================= */
+
+/* 1. Set the main container to a solid background and black text */
+.staging-area-wrapper {
+    background-color: #ffffff; /* Solid white background */
+    color: #000000;           /* Default text color to black */
+    border: 1px solid #b0b0b0; /* Add a visible border */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    /* Remove any backdrop-filter or transparency */
+    backdrop-filter: none; 
+}
+
+/* 2. Fix all text (titles, labels, radio buttons) */
+.staging-area-wrapper .column-title,
+.staging-area-wrapper .timer-card label,
+.staging-area-wrapper .timer-card .timer-id-badge,
+.staging-area-wrapper .timer-card .reservation-bill-display,
+.staging-area-wrapper .payment-options label {
+    color: #000000; /* Make all text black */
+}
+
+/* 3. Fix the Timer Display (00:00:00) */
+.staging-area-wrapper .timer-display {
+    color: #000000; /* Make the timer numbers black */
+}
+
+/* 4. Fix Input Fields (for 'Start' and 'Hours') */
+.staging-area-wrapper input[type="time"],
+.staging-area-wrapper input[type="number"].res-hours-input {
+    color: #000000;           /* Make the text you type black */
+    background-color: #f1f1f1; /* Light grey background so you can see the field */
+    border: 1px solid #adadad; /* A visible border */
+    border-radius: 4px;
+}
+
+/* 5. Fix the '+ Add Reservation' Button */
+.staging-area-wrapper .btn-add-new {
+    background-color: #007bff; /* A standard blue button color */
+    color: #ffffff;           /* White text on the button */
+    border: none;
+    /* Remove any transparency */
+    background: #007bff !important; 
+
+    font-size: 0.4rem;  /* This makes it small. (The default is probably 2.5rem or 3rem) */
+    font-weight: 600;
+    margin: 0.25rem 0;  /* Reduce the spacing around it */
+}
+
+/* 6. Fix the 'x' (Close) Button on the cards */
+.staging-area-wrapper .btn-close-timer {
+    color: #080707; /* Make th;e 'x' a dark grey */
+    /* If it had a transparent background */
+    background: none;
+}
+/* Hide the timer display on staging cards */
+.staging-area-wrapper .timer-card .timer-display {
+    display: hidden;
+}
+/* 7. Fix the 'Staged' badge */
+.staging-area-wrapper .status-badge.status-Staged {
+    color: #ffffff;             /* Keep text white */
+    background-color: #007bff;  /* Give it a solid blue background */
+}
+
+.staging-area-wrapper {
+    /* It should already be position: absolute, but we'll
+       give it a z-index *higher* than the nav bar.
+    */
+    z-index: 101;
+
+    /* Add a background color. If it was transparent, 
+       you would see the timers *through* it.
+    */
+  
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: none;
+    /* Hidden by default */
+    position: absolute;
+    top: 120%;
+    /* Position below the nav button */
+    right: 0;
+    z-index: 100;
+background-color: rgba(255, 255, 255, 0.7); /* <-- This is the transparency */
+    backdrop-filter: blur(10px); /* <-- This is the frosted glass effect */
+    /* ... other styles ... */
+
+   
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.reserve-dropdown.active .staging-area-wrapper {
+    display: block;
+}
+
+#staging-area .btn-add-new {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-weight: 500;
+}
+
+#staging-area .btn-add-new:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+#floating-column {
+    max-width: 100%;
+    width: auto;
+    min-height: 50px;
+}
+
+#floating-card-container {
+    display: flex;
+    flex-direction: column;
+    /* Stack cards vertically */
+    gap: 1rem;
+}
+
+#floating-column .timer-card {
+    flex-basis: auto;
+    flex-grow: 1;
+    /* Fill the 320px column */
+    min-width: 280px;
+}
+
+.timer-card.is-floating .status-badge {
+    background-color: var(--reserve-blue);
+    display: block;
+}
+
+.reservation-inputs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.25rem 1rem;
+    gap: 8px;
+}
+
+.reservation-inputs label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    flex-shrink: 0;
+}
+
+.reservation-inputs input[type="time"],
+.reservation-inputs input[type="number"] {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.reservation-inputs input[type="number"] {
+    width: 60px;
+}
+
+.reservation-inputs input[type="time"] {
+    min-width: 90px;
+}
+
+.reservation-inputs input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.reservation-bill-display {
+    padding: 0.5rem 1rem 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: 0.5rem;
+}
+
+.reservation-bill-display span {
+    font-weight: 600;
+    color: white;
+    margin-left: 8px;
+    font-size: 1.3rem;
+}
+
+.timer-card.payment-Gcash {
+    background-color: rgba(59, 206, 255, 0.2);
+}
+
+.timer-card.payment-Gcash .card-face {
+    background-color: rgba(59, 206, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: white;
+}
+
+.timer-card.payment-Gcash .reservation-inputs input[type="time"],
+.timer-card.payment-Gcash .reservation-inputs input[type="number"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    -webkit-appearance: none;
+}
+
+.timer-card.payment-Gcash .reservation-inputs input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.reservation-bill-display {
+    padding: 0.5rem 1rem 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color-muted);
+    text-align: center;
+    border-top: 1px solid #f1f3f5;
+    margin-top: 0.5rem;
+}
+
+.reservation-bill-display span {
+    font-weight: 600;
+    color: var(--green);
+    margin-left: 8px;
+    font-size: 1.3rem;
+}
+
+.timer-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1rem 4rem;
+    flex: 1;
+    align: center;
+}
+
+.timer-column {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+    text-align: center;
+}
+
+.column-title {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/*
+* --- CARD FLIP CSS START ---
+*/
+.timer-card {
+    background-color: transparent;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    perspective: 1000px;
+}
+
+.timer-card-inner {
+    position: relative;
+    width: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.timer-card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    width: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.card-face-front {
+    min-height: 300px;
+    /* MODIFIED: Ensures front face is tall enough */
+}
+
+.card-face-back {
+    transform: rotateY(180deg);
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+}
+
+/*
+* --- CARD FLIP CSS END ---
+*/
+.btn-close-timer {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-close-timer:hover {
+    background-color: var(--red);
+    color: white;
+}
+
+.btn-close-timer:disabled {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+.timer-card.is-floating {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.timer-card.payment-Gcash .btn-close-timer {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.timer-card.payment-Gcash .btn-close-timer:hover {
+    background-color: rgba(220, 53, 69, 0.8);
+}
+
+.timer-card.payment-Gcash .btn-close-timer:disabled {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.timer-id-badge {
+    position: absolute;
+    top: 12px;
+    left: 40px;
+    background-color: rgba(0, 0, 0, 0.15);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 200;
+    z-index: 5;
+    border-radius: 10px
+}
+
+.timer-card.payment-Gcash .timer-id-badge {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+.status-badge {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    z-index: 5;
+}
+
+.status-badge.status-Playing,
+.status-badge.status-Paused,
+.status-badge.status-Waiting {
+    display: block;
+}
+
+.status-Playing {
+    background-color: var(--green);
+}
+
+.status-Paused,
+.status-Waiting {
+    background-color: var(--yellow);
+    color: var(--text-color-dark);
+}
+
+.projected-time-badge {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.15);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 300;
+    z-index: 5;
+}
+
+.timer-display {
+    font-size: 3rem;
+}
+
+/* --- NEW CSS for the front summary display --- */
+.front-summary-display {
+    padding: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    gap: 5px 10px;
+}
+
+.front-summary-display .summary-line {
+    font-weight: 300;
+}
+
+.front-summary-display .summary-line span {
+    font-weight: 600;
+    color: white;
+    margin-left: 5px;
+}
+
+.front-summary-display .bill-line {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.front-summary-display .bill-line span {
+    color: var(--green);
+    font-size: 1.2rem;
+}
+
+.front-summary-display .hours-line {
+    min-width: 60px;
+}
+
+/* --- END NEW CSS --- */
+.start-time-display {
+    /* Original, now unused */
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: -0.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    height: auto;
+    min-height: 1.2em;
+}
+
+.start-time-display:empty {
+    min-height: 1.2em;
+    margin-bottom: 0.75rem;
+}
+
+.start-time-display span {
+    font-weight: 500;
+    color: white;
+}
+
+.btn {
+    padding: 0.6rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.btn:not(:disabled):hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.btn:not(:disabled):active {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+.btn-info {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    flex-shrink: 0;
+    margin: 8px auto 0;
+}
+
+.btn-info:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.btn-info:active {
+    transform: scale(0.9);
+}
+
+.timer-card.payment-Gcash .btn-info {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/*
+* --- STYLES FOR BACK OF CARD ---
+*/
+.bill-breakdown-back {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* --- NEW STYLES FOR BACK CONTROLS --- */
+.back-controls-wrapper {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.timer-display-back {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: white;
+}
+
+.btn-time-adjust {
+    padding: 0.4rem;
+    /* Smaller padding */
+    font-size: 1rem;
+    /* Bigger text */
+    font-weight: 600;
+    flex-grow: 0;
+    /* Don't grow */
+    width: 50px;
+    /* Fixed width */
+    border-radius: 12px;
+    /* Less round */
+}
+
+.timer-card.payment-Gcash .btn-time-adjust {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.timer-card.payment-Gcash .btn-time-adjust:disabled {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- END NEW STYLES --- */
+.bill-summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+    text-align: left;
+    flex-grow: 1;
+    /* Takes up space */
+}
+
+.bill-summary-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.bill-summary-list li span:first-child {
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.bill-summary-list li span:last-child {
+    font-weight: 600;
+    color: white;
+}
+
+.bill-breakdown-list {
+    display: none;
+    /* Hidden */
+}
+
+.bill-breakdown-total {
+    font-size: 2.2rem;
+    font-weight: 600;
+    text-align: center;
+    color: white;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.bill-breakdown-total span {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.btn-flip-back {
+    padding: 0.6rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    margin-top: auto;
+    /* MODIFIED: Pushes to bottom */
+}
+
+.btn-flip-back:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+/*
+* --- END STYLES FOR BACK OF CARD ---
+*/
+.billing-summary h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.billing-summary .bill-count span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+}
+
+.session-info-bar {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: auto;
+    /* PUSHES THIS TO THE BOTTOM */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.payment-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex: 1;
+    min-width: 150px;
+}
+
+.payment-options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.5rem 1rem;
+    margin-top: 8px;
+}
+
+.btn-add-new {
+    background: transparent;
+    border: 1px dashed #495057;
+    color: #6c757d;
+    font-size: 1.5rem;
+    font-weight: 200;
+    width: 100%;
+    padding: 0.75rem 0;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.btn-add-new:hover {
+    background: #343a40;
+    color: #f8f9fa;
+}
+
+.timer-card.payment-Gcash .billing-summary h4,
+.timer-card.payment-Gcash .session-info-bar,
+.timer-card.payment-Gcash .payment-options label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.timer-card.payment-Gcash .bill-count span {
+    color: white;
+}
+
+.timer-card.payment-Gcash .session-info-bar {
+    border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+.timer-card.payment-Gcash .btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.timer-card.payment-Gcash .btn:disabled {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.timer-card.payment-Gcash .projected-time-badge {
+    background-color: rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.visible {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    max-width: 700px;
+    width: 95%;
+}
+
+#records-modal .modal-content {
+    max-width: 1400px;
+    /* --- Glass Design (Glassmorphism) --- */
+    /* Removed: background-color: var(--card-bg); */
+   
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* 3. Subtle border to catch the light */
+    /* --- End Glass Design --- */
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-header p {
+    margin: 0.25rem 0 0;
+    color: var(--text-color-muted);
+}
+/* ============================================= */
+/* === FIX: Records Modal Visibility === */
+/* ============================================= */
+
+/* 1. Set all default text in the modal to a dark color */
+#records-modal .modal-content {
+    color: #212529; /* A very dark gray */
+}
+
+/* 2. Make sure all headings, paragraphs, and table text are dark */
+#records-modal h2,
+#records-modal h3,
+#records-modal h4,
+#records-modal p,
+#records-modal th,
+#records-modal td,
+#records-modal small {
+    color: #212529;
+}
+
+/* 3. Fix the "Total: ₱0" chips in the table titles */
+#records-modal .records-table-title .table-summary-chip {
+    color: #343a40;
+    background-color: #f1f3f5;
+}
+
+/* 4. Fix the main footer buttons (Add, Close) */
+#records-modal .modal-footer .btn {
+    background-color: #f1f3f5; /* Light gray background */
+    color: #333;             /* Dark text */
+    border: 1px solid #ccc;
+}
+#records-modal .modal-footer .btn:hover {
+    background-color: #e9ecef; /* Darker gray on hover */
+}
+
+/* 5. Fix the "Edit" button in the table rows */
+#records-modal .btn-edit-record {
+    background-color: #f8f9fa; /* Light background */
+    color: #343a40;            /* Dark text */
+    border: 1px solid #ced4da;
+}
+#records-modal .btn-edit-record:hover {
+    background-color: #e9ecef;
+}
+
+/* 6. Special style for the "Clear All" button */
+#records-modal .modal-footer .btn-clear {
+    background-color: #fff0f1; /* Light red background */
+    color: #dc3545;            /* Red text */
+    border: 1px solid #dc3545;
+}
+#records-modal .modal-footer .btn-clear:hover {
+    background-color: #fbe6e8;
+}
+
+/* 7. The "Del" button is already styled with inline CSS, so it's fine! */
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.records-table th,
+.records-table td {
+    padding: 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+    font-size: 0.8rem;
+}
+
+.records-summary {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem 0;
+    margin-top: 1rem;
+    text-align: center;
+    border-top: 1px solid #dee2e6;
+}
+
+.summary-item h4 {
+    color: white;
+    margin: 0 0 0.25rem 0;
+    font-weight: 500;
+}
+
+.summary-item span {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.summary-item .grand-total {
+    color: var(--green);
+}
+
+.records-summary .summary-item small {
+    font-size: 0.8rem;
+    color: white;
+    display: block;
+    margin-top: 4px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-clear {
+    background-color: var(--red);
+    color: white;
+}
+
+.options-form,
+.reserve-form,
+.edit-record-form,
+.add-record-form {
+    padding: 1rem 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color-dark);
+}
+
+.form-group input[type="number"],
+.form-group input[type="time"],
+.form-group input[type="text"] {
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.form-group input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.form-group input[type="number"]::-webkit-outer-spin-button,
+.form-group input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.radio-group {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group.toggle-group {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--toggle-bg-off);
+    transition: .4s;
+    border-radius: 26px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--toggle-knob);
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.toggle-slider {
+    background-color: var(--toggle-bg-on);
+}
+
+input:checked+.toggle-slider:before {
+    transform: translateX(24px);
+}
+
+.timer-card:hover:not(.dragging) {
+    transform: scale(1.03);
+    z-index: 20;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.timer-card.dragging {
+    opacity: 0.4;
+    transform: scale(1.05);
+}
+
+.timer-column.drag-over {
+    background-color: #3a3939;
+    border-radius: 15px;
+}
+
+.edit-record-form .radio-group,
+.add-record-form .radio-group {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.5rem;
+}
+
+.records-column-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.records-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.records-column .records-table-container {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.records-table-title {
+    color: #495057;
+    background-color: #f1f3f5;
+    padding: 0.5rem 0.75rem;
+    margin: 0 0 0.5rem 0;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-summary-chip {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-color-muted);
+}
+
+.table-summary-chip span {
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+.table-summary-chip #v3-collected,
+.table-summary-chip #maxima-collected,
+.table-summary-chip #v2-collected {
+    color: var(--green);
+}
+
+.timer-card.is-warning .timer-display {
+    color: var(--red);
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.alert-popup {
+    position: fixed;
+    background-color: var(--red);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 500;
+}
+
+.alert-popup.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.alert-popup.visible {
+    display: flex;
+}
+
+.alert-popup .close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    padding: 0 0 0 0.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.alert-popup .close-btn:hover {
+    opacity: 1;
+}
+/* ================================== */
+/* === STAFF CHAT WIDGET STYLES === */
+/* ================================== */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.chat-toggle-btn {
+    background-color: var(--primary-color, #007bff);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    user-select: none;
+}
+
+.chat-toggle-btn #chat-badge {
+    background-color: var(--red, #dc3545);
+    color: white;
+    display: none; /* Hidden by default */
+}
+.chat-toggle-btn #chat-badge.visible {
+    display: inline-block;
+}
+
+
+.chat-window {
+    width: 350px;
+    height: 450px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+/* Class to show the window */
+.chat-widget.open .chat-window {
+    display: flex;
+}
+/* Hide toggle btn when open */
+.chat-widget.open .chat-toggle-btn {
+    display: none;
+}
+
+.chat-header {
+    background-color: #f1f3f5;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    line-height: 1.4;
+}
+.chat-message strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+    color: var(--primary-color, #007bff);
+}
+.chat-message span {
+    font-size: 0.9rem;
+    word-wrap: break-word;
+}
+.chat-message small {
+    display: block;
+    text-align: right;
+    font-size: 0.7rem;
+    color: #868e96;
+    margin-top: 4px;
+}
+
+/* Your own messages */
+.chat-message.self {
+    background-color: #e7f5ff;
+    align-self: flex-end;
+}
+.chat-message.self strong {
+    color: #0056b3;
+}
+
+/* Other's messages */
+.chat-message.other {
+    background-color: #e9ecef;
+    align-self: flex-start;
+}
+.chat-message.other strong {
+    color: #495057;
+}
+
+
+.chat-form {
+    display: flex;
+    border-top: 1px solid #dee2e6;
+    padding: 10px;
+    background-color: #f1f3f5;
+}
+
+#chat-input {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin-right: 10px;
+}
+
+#chat-send-btn {
+    border: none;
+    background-color: var(--primary-color, #007bff);
+    color: white;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+#chat-send-btn:hover {
+    background-color: #0056b3;
+}
+/* --- For the chat minimize button --- */
+
+/* --- For the chat minimize button --- */
+
+.chat-header {
+    position: relative; /* Needed to position the button */
+    padding-right: 35px; /* Make room for the button */
+}
+
+.chat-minimize-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1; 
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-minimize-btn:hover {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+/* --- Options Modal & Button Fix --- */
+/* --- Options Modal & Button Fix (V2) --- */
+#options-modal .modal-content {
+    max-width: 400px; /* Makes the modal narrower */
+}
+
+/* * Fix for all buttons in the options modal that AREN'T the main green "Save" button.
+ * This will style "Create New User", "Close", and all three "Sound Test" buttons.
+*/
+#options-modal .modal-content .btn:not(#btn-save-rates) {
+    background-color: #f1f3f5; /* Light gray background */
+    color: #333;             /* Dark text color */
+    border: 1px solid #dee2e6; /* Light border */
+}
+
+/* Add a hover effect for these buttons */
+#options-modal .modal-content .btn:not(#btn-save-rates):hover {
+    background-color: #e9ecef; /* Slightly darker gray on hover */
+}
+
+/* Ensure the main "Save Rates" button keeps its style */
+#options-modal .modal-content .btn#btn-save-rates {
+    background-color: var(--green) !important;
+    color: white !important;
+    border: none !important;
+}
+/* Style for the welcome message */
+#user-display {
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    opacity: 0.8; /* Make it slightly more subtle */
+}
